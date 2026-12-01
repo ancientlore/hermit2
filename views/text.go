@@ -2,12 +2,13 @@ package views
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 
 	"charm.land/lipgloss/v2"
-	"github.com/alecthomas/chroma/v2"
-	"github.com/alecthomas/chroma/v2/lexers"
-	"github.com/alecthomas/chroma/v2/styles"
+	"github.com/alecthomas/chroma/v3"
+	"github.com/alecthomas/chroma/v3/lexers"
+	"github.com/alecthomas/chroma/v3/styles"
 	"github.com/huandu/xstrings"
 )
 
@@ -84,10 +85,10 @@ func NewText(t string, fpath string) Text {
 	}
 
 	var lines [][]chroma.Token
-	if it, err := l.Tokenise(nil, s); err == nil {
-		lines = chroma.SplitTokensIntoLines(it.Tokens())
+	if it, err := l.Tokenise(s); err == nil {
+		lines = slices.Collect(chroma.SplitTokensIntoLines(it))
 	} else {
-		lines = chroma.SplitTokensIntoLines([]chroma.Token{{Type: chroma.Text, Value: s}})
+		lines = slices.Collect(chroma.SplitTokensIntoLines(slices.Values([]chroma.Token{{Type: chroma.Text, Value: s}})))
 	}
 	if len(lines) == 0 {
 		lines = [][]chroma.Token{{}}
