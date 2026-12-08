@@ -6,7 +6,7 @@ require (
 	charm.land/lipgloss/v2 v2.1.1
 	github.com/BurntSushi/toml v1.6.0
 	github.com/alecthomas/chroma/v3 v3.1.0
-	github.com/huandu/xstrings v1.6.6
+	github.com/huandu/xstrings v1.6.8
 	golang.org/x/image v0.48.0
 )
 
